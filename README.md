@@ -16,22 +16,27 @@ total        +0.0000
 
 Each operation records its contribution to a node. The notebook checks repeated inputs with `x * x` and compares backpropagation with finite differences.
 
-## 2. How much of a word does a model need to see?
+## 2. Can a bigram fill in a missing letter?
 
 [Read makemore](makemore.ipynb) · [Run in Colab](https://colab.research.google.com/github/ausleepamintuan2-ops/zero-to-hero/blob/main/makemore.ipynb)
 
-Train on made-up words like `nez-nez`. Hold back 48 stems, including `tap`. A bigram sees the hyphen and loses the prefix. A tiny Transformer can look back.
+For `al?ce`, the most likely letter after `l` is `e`. If we also use the fact that the next letter is `c`, the best guess changes to `i`.
 
-After training, cover up earlier characters without changing the weights. Score a word only if the model copies all three letters.
+The predictor uses the same bigram table twice. It scores each possible letter by multiplying the probability of seeing it after the left neighbour by the probability of seeing the right neighbour after it.
 
-| Visible characters | Exact copies across five runs |
-| --- | --- |
-| 3 | 0 of 48 |
-| 4 | 14 to 48 of 48 |
-| 7 | 48 of 48 |
+```python
+scores = P[left] * P[:, right]
+```
 
-Four characters expose the right letter. Only one of the five runs used that information perfectly at that width.
+I hid one middle letter in each of 5,889 names held out of training. Both methods saw the same names.
 
-The first notebook uses Python's standard library. The second needs PyTorch. Results can vary with the Torch version. The data is generated in the notebook.
+| Letters used | Exact matches | Accuracy |
+| --- | ---: | ---: |
+| Left neighbour | 1,163 | 19.7% |
+| Both neighbours | 1,658 | 28.2% |
 
-Based on [micrograd](https://github.com/karpathy/micrograd) ([MIT licence](MICROGRAD-LICENSE.txt)) and [makemore](https://github.com/karpathy/makemore). I used Codex to extend my original micrograd practice and build and test the copying experiment.
+The extra clue helped recover 495 more spellings. It only works when the letter to the right is already visible.
+
+Micrograd uses standard Python. Makemore uses PyTorch and downloads [Karpathy’s names.txt](https://github.com/karpathy/makemore/blob/8f79bd0126eaef5eb82d346c9f85ae20ea1c476a/names.txt).
+
+Based on [micrograd](https://github.com/karpathy/micrograd) ([MIT licence](MICROGRAD-LICENSE.txt)) and [makemore](https://github.com/karpathy/makemore). I used Codex to extend my micrograd practice and build and test the missing-letter predictor.
