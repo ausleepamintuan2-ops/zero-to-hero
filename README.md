@@ -39,4 +39,4 @@ The extra clue helped recover 495 more spellings. It only works when the letter 
 
 Micrograd uses standard Python. Makemore uses PyTorch and downloads [Karpathy’s names.txt](https://github.com/karpathy/makemore/blob/8f79bd0126eaef5eb82d346c9f85ae20ea1c476a/names.txt).
 
-Based on [micrograd](https://github.com/karpathy/micrograd) ([MIT licence](MICROGRAD-LICENSE.txt)) and [makemore](https://github.com/karpathy/makemore). I used Codex to extend my micrograd practice and build and test the missing-letter predictor.
+Based on [micrograd](https://github.com/karpathy/micrograd) ([MIT licence](MICROGRAD-LICENSE.txt)) and [makemore](https://github.com/karpathy/makemore).
